@@ -30,7 +30,7 @@
 ## Phase 3 — Extraction de Contenu
 
 - [x] [T018] [REQ-001][REQ-013] Creer extractor.ts : fonction extractWithDefuddle(document, url) qui appelle Defuddle avec les bonnes options — `src/utils/extractor.ts`
-- [ ] [T019] [REQ-008] Ajouter dans extractor.ts : fonction getSelection() qui detecte le texte selectionne via window.getSelection() — `src/utils/extractor.ts`
+- [x] [T019] [REQ-008] Ajouter dans extractor.ts : fonction getSelection() qui detecte le texte selectionne via window.getSelection() — `src/utils/extractor.ts`
 - [ ] [T020] [REQ-010][REQ-002] Creer markdown.ts : pipeline sanitize (DOMPurify) + convert (Turndown) HTML → Markdown — `src/utils/markdown.ts`
 - [ ] [T021] [REQ-001][REQ-008] Creer content.ts : listener chrome.runtime.onMessage, action 'extract' → appelle extractor (selection ou Defuddle) → retourne resultat — `src/content.ts`
 

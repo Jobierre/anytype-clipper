@@ -6,6 +6,26 @@ import Defuddle from 'defuddle';
 import type { ExtractResponse } from '../types/messages';
 
 /**
+ * Recupere le texte selectionne par l'utilisateur sur la page.
+ * Retourne null si rien n'est selectionne.
+ */
+export function getSelection(): ExtractResponse | null {
+  const selection = window.getSelection();
+  const text = selection?.toString().trim();
+
+  if (!text || text.length === 0) {
+    return null;
+  }
+
+  return {
+    mode: 'selection',
+    content: text,
+    title: document.title,
+    url: window.location.href,
+  };
+}
+
+/**
  * Extrait le contenu principal de la page via Defuddle.
  * Defuddle supprime automatiquement : nav bars, pubs, boutons sociaux, footers
  * (removeExactSelectors et removePartialSelectors sont true par defaut)
