@@ -46,13 +46,13 @@
 
 - [x] [T027] Creer popup.html : structure de base avec zones auth, preview, et feedback — `src/popup/popup.html`
 - [x] [T028] Creer popup.css : styles minimalistes (variables CSS, layout flex, champs input, boutons, etats loading/success/error) — `src/popup/popup.css`
-- [ ] [T029] [REQ-004] Popup Auth : ecran connexion (bouton "Se connecter"), input 4 digits, appels background create-challenge + exchange-code — `src/popup/popup.ts`
-- [ ] [T030] [REQ-006] Popup Auth suite : apres auth reussie, appel list-spaces, selection du space par defaut, stockage — `src/popup/popup.ts`
-- [ ] [T031] [REQ-001][REQ-014] Popup Extract : injection content script dans tab active via chrome.scripting.executeScript, reception des donnees extraites — `src/popup/popup.ts`
-- [ ] [T032] [REQ-007][REQ-014] Popup Preview : affichage champs editables (titre, auteur, tags, URL, site, published) pre-remplis — `src/popup/popup.ts`
-- [ ] [T033] [REQ-008] Popup Fallback : si extraction echouee, afficher message + proposer de selectionner du texte manuellement — `src/popup/popup.ts`
-- [ ] [T034] [REQ-002][REQ-003] Popup Clip : bouton "Clip" → sanitize + convert Markdown → envoyer create-clip au background → afficher loader → feedback succes/erreur — `src/popup/popup.ts`
-- [ ] [T035] [REQ-009] Popup Erreurs : messages d'erreur explicites (Anytype pas lance, token expire, extraction echouee) — `src/popup/popup.ts`
+- [x] [T029] [REQ-004] Popup Auth : ecran connexion (bouton "Se connecter"), input 4 digits, appels background create-challenge + exchange-code — `src/popup/popup.ts`
+- [x] [T030] [REQ-006] Popup Auth suite : apres auth reussie, appel list-spaces, selection du space par defaut, stockage — `src/popup/popup.ts`
+- [x] [T031] [REQ-001][REQ-014] Popup Extract : injection content script dans tab active via chrome.scripting.executeScript, reception des donnees extraites — `src/popup/popup.ts`
+- [x] [T032] [REQ-007][REQ-014] Popup Preview : affichage champs editables (titre, auteur, tags, URL, site, published) pre-remplis — `src/popup/popup.ts`
+- [x] [T033] [REQ-008] Popup Fallback : si extraction echouee, afficher message + proposer de selectionner du texte manuellement — `src/popup/popup.ts`
+- [x] [T034] [REQ-002][REQ-003] Popup Clip : bouton "Clip" → sanitize + convert Markdown → envoyer create-clip au background → afficher loader → feedback succes/erreur — `src/popup/popup.ts`
+- [x] [T035] [REQ-009] Popup Erreurs : messages d'erreur explicites (Anytype pas lance, token expire, extraction echouee) — `src/popup/popup.ts`
 
 ## Phase 6 — Settings
 
