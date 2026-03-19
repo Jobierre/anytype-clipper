@@ -155,7 +155,8 @@ export async function createObject(
 ): Promise<{ object: { id: string } }> {
   // Construire le tableau de properties
   const properties: Record<string, unknown>[] = [
-    { key: 'tag', select: 'clipping' },
+    // tag est une propriete multi-select : le champ s'appelle "tag" (pas "select")
+    { key: 'tag', tag: ['clipping'] },
   ];
 
   if (payload.author) {
