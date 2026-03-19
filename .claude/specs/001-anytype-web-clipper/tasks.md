@@ -56,9 +56,9 @@
 
 ## Phase 6 — Settings
 
-- [ ] [T036] Creer settings.html : structure page config (space selector, status connexion, bouton deconnexion) — `src/settings/settings.html`
-- [ ] [T037] Creer settings.css : styles page settings — `src/settings/settings.css`
-- [ ] [T038] [REQ-006] Creer settings.ts : charger spaces depuis API, afficher dropdown, sauvegarder selection, gerer deconnexion — `src/settings/settings.ts`
+- [x] [T036] Creer settings.html : structure page config (space selector, status connexion, bouton deconnexion) — `src/settings/settings.html`
+- [x] [T037] Creer settings.css : styles page settings — `src/settings/settings.css`
+- [x] [T038] [REQ-006] Creer settings.ts : charger spaces depuis API, afficher dropdown, sauvegarder selection, gerer deconnexion — `src/settings/settings.ts`
 
 ## Phase 7 — Integration & Validation
 
@@ -76,3 +76,10 @@
 - Complete : T001→T009 — Phase 1 Setup terminee (package.json, deps, tsconfig, manifest, vite config, structure, icones, build valide)
 - Observations : Le `root: srcDir` + `base: ''` dans Vite etait necessaire pour que les HTML sortent au bon endroit avec des chemins relatifs. Background service worker declare en `"type": "module"` pour supporter les imports ES.
 - Prochaine : T010 (Phase 2 — Types & Utilitaires)
+
+### Session 2026-03-19 (suite)
+- Complete : T010→T038 — Phases 2, 3, 4, 5 et 6 terminees
+- Tout le code est implementé : types, API client, extraction Defuddle, content script, background SW, popup UI, settings page
+- Vite produit un chunk partage `storage.js` entre popup, settings et background
+- Hook securite a detecte innerHTML → remplace par DOM methods
+- Prochaine : T039 (Phase 7 — Integration & Validation)

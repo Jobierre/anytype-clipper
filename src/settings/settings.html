@@ -3,13 +3,53 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Anytype Clipper - Settings</title>
+  <title>Anytype Clipper - Parametres</title>
   <link rel="stylesheet" href="settings.css">
 </head>
 <body>
   <div id="app">
-    <h1>Anytype Clipper - Settings</h1>
+    <header class="header">
+      <img src="../icons/icon-32.png" alt="" class="header-icon">
+      <h1>Anytype Clipper — Parametres</h1>
+    </header>
+
+    <!-- Status connexion -->
+    <section class="section">
+      <h2 class="section-title">Connexion</h2>
+      <div id="status-connected" class="status" hidden>
+        <span class="status-dot connected"></span>
+        <span>Connecte</span>
+      </div>
+      <div id="status-disconnected" class="status" hidden>
+        <span class="status-dot disconnected"></span>
+        <span>Non connecte — ouvrez le popup pour vous connecter</span>
+      </div>
+    </section>
+
+    <!-- Space par defaut -->
+    <section id="section-space" class="section" hidden>
+      <h2 class="section-title">Space par defaut</h2>
+      <p class="section-desc">Les clips seront sauvegardes dans ce space.</p>
+      <div class="field-row">
+        <select id="select-space" class="select"></select>
+        <button id="btn-save-space" class="btn btn-primary">Sauvegarder</button>
+      </div>
+      <p id="space-saved" class="msg-success" hidden>Space mis a jour.</p>
+    </section>
+
+    <!-- Deconnexion -->
+    <section id="section-disconnect" class="section" hidden>
+      <h2 class="section-title">Deconnexion</h2>
+      <p class="section-desc">Supprime le token API et les preferences.</p>
+      <button id="btn-disconnect" class="btn btn-danger">Se deconnecter</button>
+    </section>
+
+    <!-- Version -->
+    <footer class="footer">
+      <span>Anytype Clipper v0.1.0</span>
+    </footer>
   </div>
+
   <script type="module" src="settings.ts"></script>
 </body>
 </html>
