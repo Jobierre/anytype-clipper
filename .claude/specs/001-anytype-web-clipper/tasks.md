@@ -20,12 +20,12 @@
 
 - [x] [T010] Creer les types de messages inter-composants (ExtractRequest, ExtractResponse, ClipRequest, ClipResponse, AuthMessages) — `src/types/messages.ts`
 - [x] [T011] [REQ-005] Creer storage.ts : getAuth, setAuth, setDefaultSpace, clearAuth avec chrome.storage.local — `src/utils/storage.ts`
-- [ ] [T012] [REQ-004][REQ-012] Creer anytype-api.ts : constantes (BASE_URL, API_VERSION, APP_NAME) + fonction helper pour headers — `src/utils/anytype-api.ts`
-- [ ] [T013] [REQ-004] Implementer createChallenge() : POST /v1/auth/challenges — `src/utils/anytype-api.ts`
-- [ ] [T014] [REQ-004] Implementer exchangeCode() : POST /v1/auth/api_keys → retourne api_key — `src/utils/anytype-api.ts`
-- [ ] [T015] [REQ-006] Implementer listSpaces() : GET /v1/spaces — `src/utils/anytype-api.ts`
-- [ ] [T016] [REQ-003][REQ-012] Implementer createObject() : POST /v1/spaces/{id}/objects avec name, body, source_url, type_key, icon, properties — `src/utils/anytype-api.ts`
-- [ ] [T017] [REQ-009] Ajouter gestion erreurs dans anytype-api : network error (Anytype pas lance), 401 (token expire), 429 (rate limit) — `src/utils/anytype-api.ts`
+- [x] [T012] [REQ-004][REQ-012] Creer anytype-api.ts : constantes (BASE_URL, API_VERSION, APP_NAME) + fonction helper pour headers — `src/utils/anytype-api.ts`
+- [x] [T013] [REQ-004] Implementer createChallenge() : POST /v1/auth/challenges — `src/utils/anytype-api.ts`
+- [x] [T014] [REQ-004] Implementer exchangeCode() : POST /v1/auth/api_keys → retourne api_key — `src/utils/anytype-api.ts`
+- [x] [T015] [REQ-006] Implementer listSpaces() : GET /v1/spaces — `src/utils/anytype-api.ts`
+- [x] [T016] [REQ-003][REQ-012] Implementer createObject() : POST /v1/spaces/{id}/objects avec name, body, source_url, type_key, icon, properties — `src/utils/anytype-api.ts`
+- [x] [T017] [REQ-009] Ajouter gestion erreurs dans anytype-api : network error (Anytype pas lance), 401 (token expire), 429 (rate limit) — `src/utils/anytype-api.ts`
 
 ## Phase 3 — Extraction de Contenu
 
