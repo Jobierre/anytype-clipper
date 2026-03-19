@@ -36,11 +36,11 @@
 
 ## Phase 4 — Background Service Worker
 
-- [ ] [T022] Creer background.ts : structure de base avec chrome.runtime.onMessage listener — `src/background.ts`
-- [ ] [T023] [REQ-004] Handler 'create-challenge' : appelle createChallenge(), retourne challenge_id — `src/background.ts`
-- [ ] [T024] [REQ-004][REQ-005] Handler 'exchange-code' : appelle exchangeCode(), stocke api_key via storage.ts — `src/background.ts`
-- [ ] [T025] [REQ-006] Handler 'list-spaces' : appelle listSpaces() avec api_key du storage — `src/background.ts`
-- [ ] [T026] [REQ-003] Handler 'create-clip' : appelle createObject() avec api_key + space_id du storage — `src/background.ts`
+- [x] [T022] Creer background.ts : structure de base avec chrome.runtime.onMessage listener — `src/background.ts`
+- [x] [T023] [REQ-004] Handler 'create-challenge' : appelle createChallenge(), retourne challenge_id — `src/background.ts`
+- [x] [T024] [REQ-004][REQ-005] Handler 'exchange-code' : appelle exchangeCode(), stocke api_key via storage.ts — `src/background.ts`
+- [x] [T025] [REQ-006] Handler 'list-spaces' : appelle listSpaces() avec api_key du storage — `src/background.ts`
+- [x] [T026] [REQ-003] Handler 'create-clip' : appelle createObject() avec api_key + space_id du storage — `src/background.ts`
 
 ## Phase 5 — Popup UI
 
