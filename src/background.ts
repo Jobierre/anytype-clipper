@@ -2,7 +2,7 @@
 // Gere toute la communication avec l'API Anytype
 // Centralise les appels API pour garantir leur completion meme si le popup se ferme
 
-import { createChallenge, exchangeCode, listSpaces, createObject, ApiError } from './utils/anytype-api';
+import { createChallenge, exchangeCode, listSpaces, createObject, listProperties, ApiError } from './utils/anytype-api';
 import type { ClipPayload } from './utils/anytype-api';
 import { getAuth, getApiKey, setAuth, setDefaultSpace } from './utils/storage';
 import type {
@@ -78,6 +78,17 @@ async function handleCreateClip(
   const auth = await getAuth();
   if (!auth) {
     return { success: false, error: 'Non connecte. Veuillez vous authentifier.' };
+  }
+
+  // Debug : lister les properties du space pour trouver les bonnes keys
+  try {
+    const props = await listProperties(auth.apiKey, auth.spaceId);
+    console.log('[background] Properties disponibles dans le space:');
+    for (const p of props) {
+      console.log(`  - key="${p.key}" name="${p.name}" format="${p.format}" id="${p.id}"`);
+    }
+  } catch (err) {
+    console.warn('[background] Impossible de lister les properties:', err);
   }
 
   const payload: ClipPayload = {

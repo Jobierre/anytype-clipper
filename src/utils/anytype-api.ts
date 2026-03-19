@@ -13,7 +13,7 @@ export const APP_NAME = 'anytype-clipper';
 // --- Helper interne pour les requetes ---
 
 interface ApiOptions {
-  method: 'GET' | 'POST';
+  method: 'GET' | 'POST' | 'PATCH';
   path: string;
   apiKey?: string;
   body?: Record<string, unknown>;
@@ -22,9 +22,9 @@ interface ApiOptions {
 async function apiRequest<T>(options: ApiOptions): Promise<T> {
   const headers: Record<string, string> = {};
 
-  // Content-Type uniquement pour les requetes avec body (POST)
+  // Content-Type uniquement pour les requetes avec body (POST/PATCH)
   // Certaines API rejettent Content-Type sur les GET
-  if (options.method === 'POST') {
+  if (options.method === 'POST' || options.method === 'PATCH') {
     headers['Content-Type'] = 'application/json';
     headers['Anytype-Version'] = API_VERSION;
   }
@@ -134,6 +134,43 @@ export async function listSpaces(apiKey: string): Promise<Space[]> {
   }));
 }
 
+// --- Properties ---
+
+/**
+ * Liste toutes les properties disponibles dans un space.
+ */
+export async function listProperties(apiKey: string, spaceId: string): Promise<Record<string, unknown>[]> {
+  const data = await apiRequest<Record<string, unknown>>({
+    method: 'GET',
+    path: `/v1/spaces/${spaceId}/properties?limit=100`,
+    apiKey,
+  });
+  const props = (data.properties ?? data.data ?? []) as Record<string, unknown>[];
+  return props;
+}
+
+/**
+ * Trouve l'ID d'un tag par son nom dans une property multi_select.
+ * L'API exige les tag IDs, pas les noms.
+ */
+export async function findTagId(
+  apiKey: string,
+  spaceId: string,
+  propertyId: string,
+  tagName: string,
+): Promise<string | null> {
+  const data = await apiRequest<Record<string, unknown>>({
+    method: 'GET',
+    path: `/v1/spaces/${spaceId}/properties/${propertyId}/tags?limit=100`,
+    apiKey,
+  });
+  const tags = (data.tags ?? data.data ?? []) as Record<string, unknown>[];
+  const found = tags.find(
+    (t) => (t.name as string)?.toLowerCase() === tagName.toLowerCase()
+  );
+  return found ? (found.id as string) : null;
+}
+
 // --- Objects ---
 
 export interface ClipPayload {
@@ -153,14 +190,32 @@ export async function createObject(
   spaceId: string,
   payload: ClipPayload,
 ): Promise<{ object: { id: string } }> {
-  // Construire le tableau de properties
-  const properties: Record<string, unknown>[] = [
-    // tag est une propriete multi-select : le champ s'appelle "tag" (pas "select")
-    { key: 'tag', tag: ['clipping'] },
-  ];
+  // Charger les properties du space pour trouver les bonnes keys dynamiquement
+  const allProps = await listProperties(apiKey, spaceId);
+  const properties: Record<string, unknown>[] = [];
 
-  if (payload.author) {
-    properties.push({ key: 'author', text: payload.author });
+  // URL source : chercher la property de format "url" (l'utilisateur l'a peut-etre renommee)
+  const urlProp = allProps.find(
+    (p) => p.format === 'url' && (p.key as string) !== 'source'
+  ) ?? allProps.find((p) => p.format === 'url');
+  if (urlProp && payload.source_url) {
+    properties.push({ key: urlProp.key, text: payload.source_url });
+    console.log(`[anytype-api] URL property: key="${urlProp.key}" name="${urlProp.name}"`);
+  }
+
+  // Tag "clippings" : chercher la property "tag" (format multi_select), puis le tag ID
+  const tagProp = allProps.find((p) => p.key === 'tag' && p.format === 'multi_select');
+  if (tagProp) {
+    try {
+      const tagId = await findTagId(apiKey, spaceId, tagProp.id as string, 'clippings');
+      if (tagId) {
+        properties.push({ key: 'tag', multi_select: [tagId] });
+      } else {
+        console.warn('[anytype-api] Tag "clippings" introuvable');
+      }
+    } catch (err) {
+      console.warn('[anytype-api] Impossible de chercher le tag:', err);
+    }
   }
 
   if (payload.description) {
