@@ -18,7 +18,7 @@
 
 ## Phase 2 — Types & Utilitaires de Base
 
-- [ ] [T010] Creer les types de messages inter-composants (ExtractRequest, ExtractResponse, ClipRequest, ClipResponse, AuthMessages) — `src/types/messages.ts`
+- [x] [T010] Creer les types de messages inter-composants (ExtractRequest, ExtractResponse, ClipRequest, ClipResponse, AuthMessages) — `src/types/messages.ts`
 - [ ] [T011] [REQ-005] Creer storage.ts : getAuth, setAuth, setDefaultSpace, clearAuth avec chrome.storage.local — `src/utils/storage.ts`
 - [ ] [T012] [REQ-004][REQ-012] Creer anytype-api.ts : constantes (BASE_URL, API_VERSION, APP_NAME) + fonction helper pour headers — `src/utils/anytype-api.ts`
 - [ ] [T013] [REQ-004] Implementer createChallenge() : POST /v1/auth/challenges — `src/utils/anytype-api.ts`
