@@ -20,10 +20,14 @@ interface ApiOptions {
 }
 
 async function apiRequest<T>(options: ApiOptions): Promise<T> {
-  const headers: Record<string, string> = {
-    'Content-Type': 'application/json',
-    'Anytype-Version': API_VERSION,
-  };
+  const headers: Record<string, string> = {};
+
+  // Content-Type uniquement pour les requetes avec body (POST)
+  // Certaines API rejettent Content-Type sur les GET
+  if (options.method === 'POST') {
+    headers['Content-Type'] = 'application/json';
+    headers['Anytype-Version'] = API_VERSION;
+  }
 
   if (options.apiKey) {
     headers['Authorization'] = `Bearer ${options.apiKey}`;
@@ -107,12 +111,27 @@ export async function exchangeCode(
  * Liste les spaces disponibles dans le vault Anytype.
  */
 export async function listSpaces(apiKey: string): Promise<Space[]> {
-  const data = await apiRequest<{ spaces: Space[] }>({
+  const data = await apiRequest<Record<string, unknown>>({
     method: 'GET',
     path: '/v1/spaces',
     apiKey,
   });
-  return data.spaces;
+
+  // Debug : log la reponse pour diagnostiquer le format
+  console.log('[anytype-api] listSpaces raw response:', JSON.stringify(data));
+
+  // Extraire le tableau de spaces (robuste face aux variations de format)
+  const rawSpaces = data.spaces ?? data.data;
+  if (!Array.isArray(rawSpaces)) {
+    throw new ApiError(0, `Format inattendu de /v1/spaces: ${JSON.stringify(data).slice(0, 300)}`);
+  }
+
+  // Normaliser : l'API peut utiliser "id" ou "space_id" selon l'endpoint
+  return rawSpaces.map((s: Record<string, unknown>) => ({
+    id: (s.id ?? s.space_id) as string,
+    name: (s.name ?? 'Sans nom') as string,
+    icon: s.icon as string | undefined,
+  }));
 }
 
 // --- Objects ---

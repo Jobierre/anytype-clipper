@@ -66,7 +66,9 @@ async function handleListSpaces(): Promise<ListSpacesResponse> {
   if (!apiKey) {
     return { success: false, error: 'Non connecte. Veuillez vous authentifier.' };
   }
+  console.log('[background] listSpaces: apiKey found, calling API...');
   const spaces = await listSpaces(apiKey);
+  console.log('[background] listSpaces: got', spaces.length, 'spaces');
   return { success: true, spaces };
 }
 
