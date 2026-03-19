@@ -304,6 +304,11 @@ function showFeedback(type: 'success' | 'error', message: string) {
   }
 }
 
-function sendToBackground<T>(message: Record<string, unknown>): Promise<T> {
-  return chrome.runtime.sendMessage(message);
+async function sendToBackground<T>(message: Record<string, unknown>): Promise<T> {
+  const response = await chrome.runtime.sendMessage(message);
+  // Si le background ne repond pas (crash, SW non charge), response est undefined
+  if (response === undefined) {
+    return { success: false, error: 'Pas de reponse du background. Rechargez l\'extension.' } as T;
+  }
+  return response;
 }

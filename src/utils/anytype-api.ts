@@ -95,7 +95,9 @@ export async function exchangeCode(
   return apiRequest({
     method: 'POST',
     path: '/v1/auth/api_keys',
-    body: { challenge_id: challengeId, code },
+    // La doc est inconsistante : le guide dit "code", la reference dit "solution"
+    // On envoie les deux pour etre compatible
+    body: { challenge_id: challengeId, code, solution: code },
   });
 }
 

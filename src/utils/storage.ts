@@ -24,6 +24,15 @@ export async function getAuth(): Promise<{ apiKey: string; spaceId: string } | n
 }
 
 /**
+ * Recupere uniquement le token API (sans exiger le space_id).
+ * Utile pendant le flow d'auth quand le space n'est pas encore choisi.
+ */
+export async function getApiKey(): Promise<string | null> {
+  const data = await chrome.storage.local.get(['api_key']) as StorageData;
+  return data.api_key ?? null;
+}
+
+/**
  * Stocke le token API apres un pairing reussi.
  */
 export async function setAuth(apiKey: string): Promise<void> {

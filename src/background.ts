@@ -4,7 +4,7 @@
 
 import { createChallenge, exchangeCode, listSpaces, createObject, ApiError } from './utils/anytype-api';
 import type { ClipPayload } from './utils/anytype-api';
-import { getAuth, setAuth, setDefaultSpace } from './utils/storage';
+import { getAuth, getApiKey, setAuth, setDefaultSpace } from './utils/storage';
 import type {
   BackgroundRequest,
   CreateChallengeResponse,
@@ -61,11 +61,12 @@ async function handleExchangeCode(
 }
 
 async function handleListSpaces(): Promise<ListSpacesResponse> {
-  const auth = await getAuth();
-  if (!auth) {
+  // Utilise getApiKey() car pendant le flow d'auth, le space_id n'est pas encore defini
+  const apiKey = await getApiKey();
+  if (!apiKey) {
     return { success: false, error: 'Non connecte. Veuillez vous authentifier.' };
   }
-  const spaces = await listSpaces(auth.apiKey);
+  const spaces = await listSpaces(apiKey);
   return { success: true, spaces };
 }
 
