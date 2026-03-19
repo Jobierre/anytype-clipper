@@ -8,9 +8,104 @@
 </head>
 <body>
   <div id="app">
-    <h1>Anytype Clipper</h1>
-    <p>Chargement...</p>
+
+    <!-- Header -->
+    <header class="header">
+      <img src="../icons/icon-32.png" alt="" class="header-icon">
+      <h1 class="header-title">Anytype Clipper</h1>
+      <button id="btn-settings" class="btn-icon" title="Parametres">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/><path d="M12 1v2m0 18v2m-9-11h2m18 0h2m-3.3-6.7-1.4 1.4M6.7 17.3l-1.4 1.4m0-13.4 1.4 1.4m10.6 10.6 1.4 1.4"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Ecran Auth (visible si pas connecte) -->
+    <section id="auth-screen" class="screen" hidden>
+      <div class="auth-content">
+        <p class="auth-text">Connectez-vous a votre instance Anytype pour commencer.</p>
+        <button id="btn-connect" class="btn btn-primary">Se connecter a Anytype</button>
+      </div>
+
+      <!-- Step 2 : saisie du code 4 digits -->
+      <div id="auth-code" class="auth-content" hidden>
+        <p class="auth-text">Un code a 4 chiffres s'affiche dans Anytype.<br>Entrez-le ci-dessous :</p>
+        <input id="input-code" type="text" maxlength="4" pattern="[0-9]{4}"
+               placeholder="0000" class="input-code" autocomplete="off">
+        <button id="btn-validate-code" class="btn btn-primary">Valider</button>
+      </div>
+
+      <!-- Step 3 : selection du space -->
+      <div id="auth-space" class="auth-content" hidden>
+        <p class="auth-text">Choisissez votre space par defaut :</p>
+        <select id="select-space" class="select"></select>
+        <button id="btn-validate-space" class="btn btn-primary">Confirmer</button>
+      </div>
+    </section>
+
+    <!-- Ecran principal (visible si connecte) -->
+    <section id="clip-screen" class="screen" hidden>
+
+      <!-- Loading -->
+      <div id="clip-loading" class="loading" hidden>
+        <div class="spinner"></div>
+        <p>Extraction du contenu...</p>
+      </div>
+
+      <!-- Formulaire de preview/edit -->
+      <div id="clip-form" hidden>
+        <div class="field">
+          <label for="input-title">Titre</label>
+          <input id="input-title" type="text" class="input">
+        </div>
+
+        <div class="field">
+          <label for="input-author">Auteur</label>
+          <input id="input-author" type="text" class="input" placeholder="Non detecte">
+        </div>
+
+        <div class="field">
+          <label for="input-url">URL</label>
+          <input id="input-url" type="text" class="input" readonly>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="input-tags">Tags</label>
+            <input id="input-tags" type="text" class="input" value="clipping" placeholder="clipping">
+          </div>
+          <div class="field field-small">
+            <label>Mots</label>
+            <span id="word-count" class="meta-value">—</span>
+          </div>
+        </div>
+
+        <!-- Metadata optionnelles -->
+        <div id="meta-extra" class="meta-row" hidden>
+          <span id="meta-site" class="meta-tag" hidden></span>
+          <span id="meta-published" class="meta-tag" hidden></span>
+        </div>
+
+        <button id="btn-clip" class="btn btn-primary btn-clip">
+          Clipper dans Anytype
+        </button>
+      </div>
+
+      <!-- Fallback : extraction echouee -->
+      <div id="clip-fallback" hidden>
+        <p class="fallback-text">L'extraction automatique n'a pas fonctionne pour cette page.</p>
+        <p class="fallback-hint">Selectionnez du texte sur la page, puis re-cliquez sur l'extension.</p>
+      </div>
+    </section>
+
+    <!-- Feedback (succes/erreur) -->
+    <div id="feedback" class="feedback" hidden>
+      <span id="feedback-icon"></span>
+      <span id="feedback-text"></span>
+    </div>
+
   </div>
+
   <script type="module" src="popup.ts"></script>
 </body>
 </html>

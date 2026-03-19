@@ -44,7 +44,7 @@
 
 ## Phase 5 — Popup UI
 
-- [ ] [T027] Creer popup.html : structure de base avec zones auth, preview, et feedback — `src/popup/popup.html`
+- [x] [T027] Creer popup.html : structure de base avec zones auth, preview, et feedback — `src/popup/popup.html`
 - [ ] [T028] Creer popup.css : styles minimalistes (variables CSS, layout flex, champs input, boutons, etats loading/success/error) — `src/popup/popup.css`
 - [ ] [T029] [REQ-004] Popup Auth : ecran connexion (bouton "Se connecter"), input 4 digits, appels background create-challenge + exchange-code — `src/popup/popup.ts`
 - [ ] [T030] [REQ-006] Popup Auth suite : apres auth reussie, appel list-spaces, selection du space par defaut, stockage — `src/popup/popup.ts`
