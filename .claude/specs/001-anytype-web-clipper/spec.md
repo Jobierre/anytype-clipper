@@ -2,7 +2,7 @@
 
 ## Metadata
 - Cree : 2026-03-19
-- Status : Draft
+- Status : In Progress
 - Branche : feature/001-anytype-web-clipper
 
 ## Resume

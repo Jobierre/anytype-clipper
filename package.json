@@ -1,0 +1,12 @@
+{
+  "name": "anytype-clipper",
+  "version": "0.1.0",
+  "description": "Chrome extension to clip web articles to Anytype with clean content extraction",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit"
+  }
+}
