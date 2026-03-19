@@ -9,7 +9,7 @@
 - [x] [T001] Init npm avec package.json (name, version, scripts build/dev) — `package.json`
 - [x] [T002] Installer dependencies : defuddle, dompurify, turndown + types — `package.json`
 - [x] [T003] Installer dev dependencies : vite, typescript, @types/chrome — `package.json`
-- [ ] [T004] Creer tsconfig.json (target ES2020, module ESNext, strict, outDir dist) — `tsconfig.json`
+- [x] [T004] Creer tsconfig.json (target ES2020, module ESNext, strict, outDir dist) — `tsconfig.json`
 - [ ] [T005] [REQ-011] Creer manifest.json Manifest V3 (permissions, host_permissions, service_worker, action, options_page) — `manifest.json`
 - [ ] [T006] Creer vite.config.ts multi-entrypoints (background, content, popup, settings) avec copie manifest + icons — `vite.config.ts`
 - [ ] [T007] Creer la structure de dossiers src/ (background, content, popup/, settings/, utils/, types/) — `src/`
