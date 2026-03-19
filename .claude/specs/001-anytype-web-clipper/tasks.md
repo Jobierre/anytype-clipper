@@ -14,7 +14,7 @@
 - [x] [T006] Creer vite.config.ts multi-entrypoints (background, content, popup, settings) avec copie manifest + icons — `vite.config.ts`
 - [x] [T007] Creer la structure de dossiers src/ (background, content, popup/, settings/, utils/, types/) — `src/`
 - [x] [T008] Generer icones placeholder (SVG→PNG 16/32/48/128) — `icons/`
-- [ ] [T009] Valider que `npm run build` produit un dist/ chargeable dans chrome://extensions — `dist/`
+- [x] [T009] Valider que `npm run build` produit un dist/ chargeable dans chrome://extensions — `dist/`
 
 ## Phase 2 — Types & Utilitaires de Base
 
@@ -71,5 +71,8 @@
 - [ ] [T045] Tester settings : ouvrir options → changer space par defaut → verifier que le prochain clip utilise le bon space — test manuel
 
 ## Notes de Session
-<!-- Les notes sont ajoutees automatiquement par /implement -->
-<!-- Format : ### Session YYYY-MM-DD HH:MM -->
+
+### Session 2026-03-19 09:30
+- Complete : T001→T009 — Phase 1 Setup terminee (package.json, deps, tsconfig, manifest, vite config, structure, icones, build valide)
+- Observations : Le `root: srcDir` + `base: ''` dans Vite etait necessaire pour que les HTML sortent au bon endroit avec des chemins relatifs. Background service worker declare en `"type": "module"` pour supporter les imports ES.
+- Prochaine : T010 (Phase 2 — Types & Utilitaires)
