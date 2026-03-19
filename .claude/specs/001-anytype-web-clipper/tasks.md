@@ -7,7 +7,7 @@
 ## Phase 1 — Setup & Squelette
 
 - [x] [T001] Init npm avec package.json (name, version, scripts build/dev) — `package.json`
-- [ ] [T002] Installer dependencies : defuddle, dompurify, turndown + types — `package.json`
+- [x] [T002] Installer dependencies : defuddle, dompurify, turndown + types — `package.json`
 - [ ] [T003] Installer dev dependencies : vite, typescript, @types/chrome — `package.json`
 - [ ] [T004] Creer tsconfig.json (target ES2020, module ESNext, strict, outDir dist) — `tsconfig.json`
 - [ ] [T005] [REQ-011] Creer manifest.json Manifest V3 (permissions, host_permissions, service_worker, action, options_page) — `manifest.json`
