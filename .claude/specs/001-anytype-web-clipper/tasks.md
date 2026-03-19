@@ -62,7 +62,7 @@
 
 ## Phase 7 — Integration & Validation
 
-- [ ] [T039] Build complet + corriger erreurs TypeScript eventuelles — `vite.config.ts`
+- [x] [T039] Build complet + corriger erreurs TypeScript eventuelles — `vite.config.ts`
 - [ ] [T040] Tester le flow auth : installer extension → ouvrir popup → pairing avec Anytype desktop — test manuel
 - [ ] [T041] Tester extraction : ouvrir un article de blog → clic extension → verifier preview dans popup — test manuel
 - [ ] [T042] Tester clip complet : editer titre/tags → clic Clip → verifier objet cree dans Anytype avec tag "clipping" — test manuel
