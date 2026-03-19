@@ -12,7 +12,7 @@
 - [x] [T004] Creer tsconfig.json (target ES2020, module ESNext, strict, outDir dist) — `tsconfig.json`
 - [x] [T005] [REQ-011] Creer manifest.json Manifest V3 (permissions, host_permissions, service_worker, action, options_page) — `manifest.json`
 - [x] [T006] Creer vite.config.ts multi-entrypoints (background, content, popup, settings) avec copie manifest + icons — `vite.config.ts`
-- [ ] [T007] Creer la structure de dossiers src/ (background, content, popup/, settings/, utils/, types/) — `src/`
+- [x] [T007] Creer la structure de dossiers src/ (background, content, popup/, settings/, utils/, types/) — `src/`
 - [ ] [T008] Generer icones placeholder (SVG→PNG 16/32/48/128) — `icons/`
 - [ ] [T009] Valider que `npm run build` produit un dist/ chargeable dans chrome://extensions — `dist/`
 
